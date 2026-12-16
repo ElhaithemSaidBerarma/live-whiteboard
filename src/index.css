@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+}
+
+:root {
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --raised: #f8f8f6;
+  --ink: #1d1f24;
+  --muted: #5e636d;
+  --line: rgb(29 31 36 / 0.11);
+  --primary: #3451d1;
+  --on-primary: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --bg: #121418;
+  --surface: #1c1f25;
+  --raised: #23272e;
+  --ink: #eceef2;
+  --muted: #9ba1ad;
+  --line: rgb(236 238 242 / 0.1);
+  --primary: #93a6ff;
+  --on-primary: #0f1430;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
